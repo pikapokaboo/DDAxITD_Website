@@ -54,7 +54,7 @@ small { font-size: 0.75em; }
 
 .container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 .page { padding-block: 2rem 3rem; }
-.muted { color: var(--cocoa); opacity: 0.85; font-weight: 600; }
+.muted { color: var(--cocoa); font-weight: 600; }
 .lead { font-size: 1.1rem; color: var(--cocoa); }
 .loading { color: var(--cocoa); font-weight: 700; padding: 1rem 0; }
 .big-emoji { font-size: 3rem; margin: 0 0 0.25rem; line-height: 1; }
@@ -167,7 +167,7 @@ small { font-size: 0.75em; }
   padding: 1.5rem 1rem;
 }
 .footer p { margin: 0.2rem 0; }
-.footer .muted { color: var(--cream); opacity: 0.7; font-size: 0.9rem; }
+.footer .muted { color: var(--cream); font-size: 0.9rem; }
 
 /* ---- Images with emoji fallback ------------------------------------------------ */
 
@@ -184,7 +184,7 @@ small { font-size: 0.75em; }
 
 .hero {
   background:
-    radial-gradient(circle at 85% 30%, rgba(156, 178, 67, 0.55), transparent 55%),
+    radial-gradient(circle at 85% 70%, rgba(156, 178, 67, 0.3), transparent 45%),
     linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
   color: var(--cream);
   padding-block: clamp(2.5rem, 7vw, 5rem);
@@ -224,8 +224,8 @@ small { font-size: 0.75em; }
 .section-title { display: flex; align-items: center; gap: 0.6rem; }
 .section-dark { background: var(--dark); color: var(--white); }
 .section-dark .section-title { color: var(--mustard); }
-.section-dark a:not(.btn) { color: var(--mustard); }
-.section-dark .muted { color: var(--cream); }
+.section-dark p a:not(.btn) { color: var(--mustard); }
+.section-dark p.muted { color: var(--cream); }
 .section-cta { background: var(--green-light); }
 .cta { text-align: center; }
 .cta h2 { color: var(--dark); font-size: clamp(1.5rem, 4vw, 2.2rem); }
@@ -301,12 +301,14 @@ small { font-size: 0.75em; }
 .packet .muted { font-size: 0.85rem; }
 .packet-link { transition: transform 0.15s; }
 .packet-link:hover { transform: translateY(-4px) rotate(-1deg); }
-.packet-img { width: 100%; height: 120px; font-size: 4rem; }
-.packet.locked { filter: grayscale(1); opacity: 0.6; }
+/* Seed packet images are portrait, 4:5. */
+.packet-img { width: 100%; aspect-ratio: 4 / 5; font-size: 4rem; border-radius: 10px; overflow: hidden; }
+.packet-img img { object-fit: cover; }
+.packet.locked .pic { filter: grayscale(1); opacity: 0.5; }
 @media (max-width: 480px) {
   .packet-row { gap: 0.5rem; }
   .packet { padding: 0.75rem 0.4rem; }
-  .packet-img { height: 80px; font-size: 2.8rem; }
+  .packet-img { font-size: 2.8rem; }
 }
 
 /* ---- Tiles (big numbers) --------------------------------------------------------- */
@@ -390,10 +392,10 @@ small { font-size: 0.75em; }
   display: inline-block; padding: 0.1rem 0.6rem; border-radius: 6px;
   font-size: 0.8rem; font-weight: 800; color: var(--white); text-align: center;
 }
-.q-common { background: #8A817C; }
+.q-common { background: #635B56; }
 .q-good { background: var(--green); }
-.q-great { background: var(--blue); }
-.q-perfect { background: #8E5BB5; }
+.q-great { background: #2D6A9A; }
+.q-perfect { background: #7A479F; }
 .q-golden { background: linear-gradient(135deg, #F7D774, #D9A520); color: var(--dark); box-shadow: 0 0 8px rgba(239, 193, 76, 0.8); }
 
 /* ---- Player view (My Garden + admin popup) ------------------------------------ */
@@ -406,7 +408,7 @@ small { font-size: 0.75em; }
 }
 .stat-label { font-size: 0.85rem; font-weight: 700; opacity: 0.85; }
 .stat-value { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; color: var(--mustard); }
-.stat-value small { color: var(--cream); opacity: 0.7; }
+.stat-value small { color: var(--cream); }
 .stat .bar { background: rgba(255, 255, 255, 0.15); height: 8px; }
 
 .archive-grid, .pot-grid { display: grid; gap: 0.75rem; }
@@ -422,14 +424,15 @@ small { font-size: 0.75em; }
   padding: 0.9rem 0.6rem;
 }
 .archive-card.unlocked { border-color: var(--green-light); background: #F3F8E3; }
-.archive-card.locked { filter: grayscale(1); opacity: 0.55; }
+.archive-card.locked { background: #EFEAE4; }
+.archive-card.locked .pic { filter: grayscale(1); opacity: 0.45; }
 .archive-card span { font-size: 0.85rem; font-weight: 700; color: var(--cocoa); }
 
 .pot-card .water { width: 100%; font-size: 0.85rem; font-weight: 700; margin: 0.3rem 0; }
 .pot-card .water .bar { margin-top: 0.2rem; }
 .pot-card.ready { border-color: var(--mustard); background: #FFF6D6; box-shadow: 0 0 0 3px rgba(239, 193, 76, 0.4); }
 .pot-card.dead { background: #E9E4E0; filter: grayscale(0.8); }
-.pot-card.empty { border-style: dashed; justify-content: center; font-size: 2rem; opacity: 0.6; background: transparent; }
+.pot-card.empty { border-style: dashed; justify-content: center; font-size: 2rem; background: transparent; }
 .pot-card.empty .muted { font-size: 0.85rem; }
 .warn { color: var(--red); font-size: 0.8rem; }
 
@@ -483,8 +486,13 @@ small { font-size: 0.75em; }
 .facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px dashed rgba(162, 128, 59, 0.45); }
 .facts dt { font-weight: 800; color: var(--cocoa); }
 .facts dd { margin: 0; }
-.archive-img { width: 100%; border-radius: 12px; overflow: hidden; border: 2px solid var(--brown); }
-.archive-img.no-img { display: none; }
+.plant-packet {
+  width: 6.5rem; aspect-ratio: 4 / 5; font-size: 4.5rem;
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 3px 0 rgba(65, 57, 53, 0.25);
+  transform: rotate(-3deg);
+}
+.plant-packet img { object-fit: cover; }
 .plant-card .btn { align-self: flex-start; margin-top: 0.5rem; }
 
 /* ---- Log in -------------------------------------------------------------------- */

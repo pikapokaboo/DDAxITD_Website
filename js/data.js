@@ -166,9 +166,9 @@ export function pic(src, emoji, alt, cls = "") {
   return `<span class="pic ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove()"><span class="pic-emoji" aria-hidden="true">${emoji}</span></span>`;
 }
 
+/** Plant icon: an emoji (there are no plant icon images). */
 export function plantIcon(species, cls = "") {
-  const key = String(species || "").toLowerCase();
-  return pic(`images/plant-${key}.png`, PLANTS[species]?.emoji || "🌱", species, cls);
+  return `<span class="pic no-img ${cls}" role="img" aria-label="${esc(species)}"><span class="pic-emoji">${PLANTS[species]?.emoji || "🌱"}</span></span>`;
 }
 
 export function qualityBadge(quality) {

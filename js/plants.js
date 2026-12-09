@@ -21,7 +21,7 @@ document.getElementById("plant-list").innerHTML = PLANT_ORDER.map((name) => {
   return `
     <article class="plant-card" id="${key}">
       <div class="plant-card-head">
-        ${pic(`images/plant-${key}.png`, p.emoji, name, "icon-xl")}
+        ${pic(`images/packet-${key}.png`, p.emoji, `${name} seed packet`, "plant-packet")}
         <div>
           <h2>${name}</h2>
           <p class="scientific">${esc(p.scientific)}</p>
@@ -32,7 +32,6 @@ document.getElementById("plant-list").innerHTML = PLANT_ORDER.map((name) => {
       <dl class="facts">
         ${ROWS.map(([label, field]) => `<div><dt>${label}</dt><dd>${esc(p[field])}</dd></div>`).join("")}
       </dl>
-      ${pic(`images/archive-${key}.png`, "", `${name} Archive page from the game`, "archive-img")}
       ${STORE_URL ? `<a class="btn" href="${esc(STORE_URL)}" target="_blank" rel="noopener">🛒 Buy the seeds</a>` : ""}
     </article>`;
 }).join("");
