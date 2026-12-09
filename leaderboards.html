@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboards · Planterra</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="leaderboards">
+  <header id="site-header"></header>
+
+  <main class="container page">
+    <div class="page-head page-head-row">
+      <div>
+        <h1>Leaderboards</h1>
+        <p class="lead">Top 10 growers, updating live as people play.</p>
+      </div>
+      <span class="live"><span class="live-dot"></span> Live</span>
+    </div>
+
+    <div class="panel empty-state" id="lb-notice" hidden></div>
+
+    <div class="boards" id="boards">
+      <section class="panel board">
+        <h2>🌾 Biggest harvest</h2>
+        <p class="muted board-note">Ranked by size, so every plant has a fair chance.</p>
+        <div id="board-biggest"></div>
+      </section>
+      <section class="panel board">
+        <h2>🪙 Most coins earned</h2>
+        <p class="muted board-note">All coins ever earned from harvests.</p>
+        <div id="board-coins"></div>
+      </section>
+      <section class="panel board">
+        <h2>🏆 Archive finishers</h2>
+        <p class="muted board-note">The first to grow all three plants.</p>
+        <div id="board-archive"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="footer"></footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/leaderboards.js"></script>
+</body>
+</html>

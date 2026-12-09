@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Garden · Planterra</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="garden">
+  <header id="site-header"></header>
+
+  <main class="container page">
+    <div class="page-head page-head-row">
+      <h1 id="garden-title">My Garden</h1>
+      <span class="live" id="live-indicator" hidden><span class="live-dot"></span> Live · updated <span class="live-time"></span></span>
+    </div>
+    <div id="garden-view"><p class="loading">Loading…</p></div>
+  </main>
+
+  <footer id="site-footer" class="footer"></footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/garden.js"></script>
+</body>
+</html>

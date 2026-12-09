@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Planterra</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+  <header id="site-header"></header>
+
+  <main class="container page login-page">
+    <form class="panel login-card" id="login-form" novalidate>
+      <p class="big-emoji" aria-hidden="true">🪴</p>
+      <h1>Log in</h1>
+      <p class="muted">Use the same email and password as the Planterra game.</p>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <p class="form-message error" id="login-message" role="alert" hidden></p>
+
+      <button class="btn btn-big btn-block" type="submit">Log in</button>
+
+      <div class="login-links">
+        <button class="link-btn" type="button" id="forgot">Forgot password?</button>
+        <a data-download-link data-fallback="No account? Sign up in the game.">No account? Download the game</a>
+      </div>
+    </form>
+  </main>
+
+  <footer id="site-footer" class="footer"></footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

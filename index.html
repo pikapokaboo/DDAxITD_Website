@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planterra · Grow it in AR. Grow it for real.</title>
+  <meta name="description" content="Planterra is an AR game that teaches you to grow real plants. Scan a seed packet, grow it in AR, and learn how to grow it at home.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">An AR plant-growing game</p>
+          <h1>Planterra</h1>
+          <p class="hero-tagline">Grow it in AR. Grow it for real.</p>
+          <p class="hero-lead">Scan a real seed packet, grow the plant in AR in your own room, and unlock a real guide to growing it at home.</p>
+          <div class="hero-actions">
+            <a class="btn btn-big" data-download-link>📱 Get the game</a>
+            <a class="btn btn-big btn-ghost" href="plants.html">See the plants</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="float f1">🌶️</span>
+          <span class="float f2">🍌</span>
+          <span class="float f3">🌵</span>
+          <span class="hero-pot">🪴</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-icon">🛒</span>
+            <h3>Buy a seed packet</h3>
+            <p>Every real packet from the store has an image on it.</p>
+          </li>
+          <li class="step">
+            <span class="step-icon">📷</span>
+            <h3>Scan it in the game</h3>
+            <p>Scanning the image unlocks the plant and gives you a free seed.</p>
+          </li>
+          <li class="step">
+            <span class="step-icon">🌱</span>
+            <h3>Grow it and learn</h3>
+            <p>Plant, water and harvest it in AR, then learn to grow the real one.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container goal">
+        <div>
+          <h2 class="section-title">The goal: complete the Archive</h2>
+          <p>The first time you fully grow a plant, its <strong>Archive page</strong> opens: a real-world guide covering pot size, watering, sunlight, temperature, pests, where it comes from and fun facts.</p>
+          <p>Grow all three plants (<strong>Chili, Banana and Cactus</strong>) to complete the Archive. Then keep going for bigger, rarer harvests.</p>
+          <a class="btn" href="plants.html">Read the Archive</a>
+        </div>
+        <div class="packet-row" id="packets"></div>
+      </div>
+    </section>
+
+    <section class="section" id="live-stats" hidden>
+      <div class="container">
+        <h2 class="section-title">Live from the game <span class="live-dot" aria-hidden="true"></span></h2>
+        <div class="tiles">
+          <div class="tile"><span class="tile-icon">👥</span><span class="tile-value" id="stat-players">0</span><span class="tile-label">Players</span></div>
+          <div class="tile"><span class="tile-icon">🌿</span><span class="tile-value" id="stat-grown">0</span><span class="tile-label">Plants fully grown</span></div>
+          <div class="tile"><span class="tile-icon">🏆</span><span class="tile-value" id="stat-archives">0</span><span class="tile-label">Archives completed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title">See it in action</h2>
+          <div class="video" id="video">
+            <div class="video-placeholder">
+              <span>🎬</span>
+              <p>Demo video coming soon</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title">Harvest luck</h2>
+          <p>Every harvest rolls a random quality. Rarer harvests sell for more coins. Never let your plant run dry for a second roll!</p>
+          <div class="qualities" id="qualities"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cta">
+      <div class="container cta">
+        <h2>Pick up a packet. Grow something real.</h2>
+        <div class="hero-actions">
+          <a class="btn btn-big" data-store-link>🛒 Visit the seed store</a>
+          <a class="btn btn-big btn-ghost" href="login.html">Log in to your garden</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="footer"></footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

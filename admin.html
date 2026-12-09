@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Planterra</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <header id="site-header"></header>
+
+  <main class="container page">
+    <div class="page-head page-head-row">
+      <div>
+        <h1>Admin dashboard</h1>
+        <p class="lead">Every player, live from the game. Read only. Admin accounts are left out of the totals.</p>
+      </div>
+      <span class="live" id="live-indicator" hidden><span class="live-dot"></span> Live · updated <span class="live-time"></span></span>
+    </div>
+
+    <div class="panel empty-state" id="admin-gate"><p class="loading">Checking your account…</p></div>
+
+    <div id="dashboard" hidden>
+      <div class="tiles tiles-6" id="totals"></div>
+
+      <div class="admin-grid">
+        <section class="panel">
+          <h2>By plant</h2>
+          <div class="table-wrap" id="species-table"></div>
+        </section>
+        <section class="panel">
+          <h2>Recently active</h2>
+          <ul class="activity" id="activity"></ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Players <small class="muted" id="player-count"></small></h2>
+          <input class="search" id="player-search" type="search" placeholder="Search by email…" aria-label="Search players">
+        </div>
+        <p class="muted">Click a column to sort. Click a player to see their garden.</p>
+        <div class="table-wrap">
+          <table class="table table-click" id="player-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Email</th>
+                <th data-sort="coins">Coins</th>
+                <th data-sort="earned">Total earned</th>
+                <th data-sort="pots">Pots</th>
+                <th data-sort="archive">Archive</th>
+                <th data-sort="lastSaved">Last played</th>
+              </tr>
+            </thead>
+            <tbody id="player-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="player-dialog" id="player-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button class="btn btn-small" type="button" id="dialog-close" aria-label="Close">✕</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+  </main>
+
+  <footer id="site-footer" class="footer"></footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
