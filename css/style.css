@@ -83,6 +83,14 @@ small { font-size: 0.75em; }
 .btn:hover { filter: brightness(1.06); }
 .btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--brown); }
 .btn:disabled { opacity: 0.6; cursor: wait; }
+.btn-soon, .btn-soon:disabled {
+  opacity: 1; cursor: not-allowed;
+  background: #D9D2C4; border-color: #9A8F84; color: #4A423D;
+  box-shadow: 0 3px 0 #9A8F84;
+}
+.btn-soon:hover { filter: none; }
+.btn-soon:active { transform: none; box-shadow: 0 3px 0 #9A8F84; }
+.btn-soon small { font-size: 0.75em; font-weight: 600; }
 .btn-big { font-size: 1.15rem; padding: 0.7em 1.5em; }
 .btn-small { font-size: 0.9rem; padding: 0.3em 0.9em; border-width: 2px; box-shadow: 0 2px 0 var(--brown); }
 .btn-block { width: 100%; }

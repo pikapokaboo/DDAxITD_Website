@@ -4,21 +4,35 @@
 // Leave a link as "" until you have it: its buttons stay hidden instead of
 // pointing nowhere.
 export const STORE_URL = "";          // The seed store's page ("Buy the seeds" buttons)
-export const GAME_DOWNLOAD_URL = "";  // Where players download the game
+// The game's APK. When it's ready, put it in the downloads folder and set this to
+// "downloads/Planterra.apk" (or paste a link to it). Until then the download
+// buttons show "Coming soon".
+export const GAME_DOWNLOAD_URL = "";
 export const YOUTUBE_VIDEO_ID = "";   // e.g. "abc123XYZ" from https://youtu.be/abc123XYZ
 
 /**
  * Fill in every [data-store-link] and [data-download-link] on the page.
- * With no URL set, the link is removed, or replaced by its data-fallback text.
+ * With no URL set, the link becomes a greyed-out "Coming soon" button
+ * (data-soon), is replaced by its data-fallback text, or is removed.
  */
 export function applyExternalLinks(root = document) {
   const links = [["data-store-link", STORE_URL], ["data-download-link", GAME_DOWNLOAD_URL]];
   for (const [attr, url] of links) {
     root.querySelectorAll(`[${attr}]`).forEach((a) => {
-      if (url) {
+      if (url && /\.apk($|\?)/i.test(url)) {
+        a.href = url;
+        a.setAttribute("download", "");   // download the APK file
+      } else if (url) {
         a.href = url;
         a.target = "_blank";
         a.rel = "noopener";
+      } else if ("soon" in a.dataset) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `${a.className} btn-soon`;
+        btn.disabled = true;
+        btn.innerHTML = `${a.innerHTML} <small>· Coming soon</small>`;
+        a.replaceWith(btn);
       } else if (a.dataset.fallback) {
         const span = document.createElement("span");
         span.className = "muted";
