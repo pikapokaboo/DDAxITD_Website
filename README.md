@@ -1,5 +1,7 @@
 # Planterra Website
 
+**Live website:** https://pikapokaboo.github.io/DDAxITD_Website/
+
 The website for **Planterra**, an AR mobile game that promotes a real plant seed store and teaches people how to grow the plants they buy.
 
 Buy a seed packet, scan it in the game, grow the plant in AR, and unlock a real guide to growing it at home. Grow all three plants (Chili, Banana and Cactus) to complete the Archive.
