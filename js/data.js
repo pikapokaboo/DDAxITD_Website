@@ -7,7 +7,7 @@ export const STORE_URL = "";          // The seed store's page ("Buy the seeds" 
 // The game's APK. When it's ready, put it in the downloads folder and set this to
 // "downloads/Planterra.apk" (or paste a link to it). Until then the download
 // buttons show "Coming soon".
-export const GAME_DOWNLOAD_URL = "";
+export const GAME_DOWNLOAD_URL = "downloads/Plantera.apk";
 export const YOUTUBE_VIDEO_ID = "";   // e.g. "abc123XYZ" from https://youtu.be/abc123XYZ
 
 /**
