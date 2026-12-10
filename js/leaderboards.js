@@ -1,6 +1,7 @@
 // Leaderboards, live with onValue on indexed queries.
-// With the current rules only admins can read every player; others see a notice.
-// If the rules later add a public read on users, this page works for everyone.
+// Any logged-in player can see the boards: the database rules allow these three
+// top-20 queries on users (and reading admins, to leave admin accounts out).
+// Logged-out visitors see a notice asking them to log in.
 
 import {
   db, ref, onValue, query, orderByChild, limitToLast, limitToFirst, startAt,
@@ -72,11 +73,11 @@ function showNotice(user) {
   boardsEl.hidden = true;
   notice.hidden = false;
   notice.innerHTML = user
-    ? `<p class="big-emoji">🔒</p><h2>Leaderboards are for admins right now</h2>
-       <p>The game's database keeps every player's data private, so only admin accounts can see everyone's scores.</p>
+    ? `<p class="big-emoji">😕</p><h2>Couldn't load the leaderboards</h2>
+       <p>Something went wrong reaching the game's database. Try again in a moment.</p>
        <a class="btn" href="garden.html">See my garden</a>`
     : `<p class="big-emoji">🏆</p><h2>Log in to see the leaderboards</h2>
-       <p>Leaderboards need an admin account while player data is private.</p>
+       <p>Log in with your Planterra game account to see the top growers and where you rank.</p>
        <a class="btn" href="login.html">Log in</a>`;
 }
 
@@ -84,6 +85,7 @@ onSession(({ user }) => {
   unsubs.forEach((u) => u());
   unsubs = [];
   me = user?.uid || null;
+  if (!user) { showNotice(null); return; }
   boardsEl.hidden = false;
   notice.hidden = true;
   for (const key of Object.keys(BOARDS)) {
