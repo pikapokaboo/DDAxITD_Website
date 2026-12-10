@@ -1,5 +1,5 @@
 // Firebase setup, shared by every page.
-// The website uses the same project, accounts and database as the Planterra game.
+// The website uses the same project, accounts and database as the Plantera game.
 // This config is not a secret: it only identifies the project. The database rules
 // decide who can read what.
 

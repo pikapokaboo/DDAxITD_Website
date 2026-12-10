@@ -29,7 +29,7 @@ onSession(({ user }) => {
       <div class="panel empty-state">
         <p class="big-emoji">🪴</p>
         <h2>Log in to see your garden</h2>
-        <p>Use the same email and password as the Planterra game.</p>
+        <p>Use the same email and password as the Plantera game.</p>
         <a class="btn" href="login.html">Log in</a>
       </div>`;
     return;
@@ -47,7 +47,7 @@ onSession(({ user }) => {
         <div class="panel empty-state">
           <p class="big-emoji">🌱</p>
           <h2>No game save yet</h2>
-          <p>Open Planterra on your phone and log in as <strong>${esc(user.email)}</strong>. Your garden appears here as soon as the game saves.</p>
+          <p>Open Plantera on your phone and log in as <strong>${esc(user.email)}</strong>. Your garden appears here as soon as the game saves.</p>
         </div>`;
       return;
     }

@@ -17,7 +17,7 @@ const current = document.body.dataset.page;
 const header = document.getElementById("site-header");
 
 // The page you're on is plain text, not a link back to itself.
-const brandInner = `${pic("images/logo.png", "🌱", "", "brand-logo")}<span>Planterra</span>`;
+const brandInner = `${pic("images/logo.png", "🌱", "", "brand-logo")}<span>Plantera</span>`;
 
 header.innerHTML = `
   <nav class="nav" aria-label="Main">
@@ -64,6 +64,6 @@ onSession(({ user, isAdmin }) => {
 const footer = document.getElementById("site-footer");
 if (footer) {
   footer.innerHTML = `
-    <p><strong>Planterra</strong> · Grow it in AR. Grow it for real.</p>
-    <p class="muted">A DDA × ITD project. Live data from the Planterra game.</p>`;
+    <p><strong>Plantera</strong> · Grow it in AR. Grow it for real.</p>
+    <p class="muted">A DDA × ITD project. Live data from the Plantera game.</p>`;
 }

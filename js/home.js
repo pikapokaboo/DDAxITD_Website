@@ -21,7 +21,7 @@ document.getElementById("packets").innerHTML = PLANT_ORDER.map((s) => `
 const video = document.getElementById("video");
 if (YOUTUBE_VIDEO_ID) {
   video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE_VIDEO_ID)}"
-    title="Planterra demo video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    title="Plantera demo video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
 
 document.getElementById("qualities").innerHTML = Object.entries(QUALITIES).map(([name, q]) => `

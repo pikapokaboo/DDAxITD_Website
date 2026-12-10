@@ -77,7 +77,7 @@ function showNotice(user) {
        <p>Something went wrong reaching the game's database. Try again in a moment.</p>
        <a class="btn" href="garden.html">See my garden</a>`
     : `<p class="big-emoji">🏆</p><h2>Log in to see the leaderboards</h2>
-       <p>Log in with your Planterra game account to see the top growers and where you rank.</p>
+       <p>Log in with your Plantera game account to see the top growers and where you rank.</p>
        <a class="btn" href="login.html">Log in</a>`;
 }
 
