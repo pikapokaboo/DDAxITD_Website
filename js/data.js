@@ -8,6 +8,15 @@ export const STORE_URL = "";          // The seed store's page ("Buy the seeds" 
 // "downloads/Plantera.apk" (or paste a link to it). Until then the download
 // buttons show "Coming soon".
 export const GAME_DOWNLOAD_URL = "downloads/Plantera.apk";
+
+// ---- Update banner ----------------------------------------------------------
+// When you upload a new APK, change GAME_VERSION and write what's new in
+// UPDATE_NOTE. Every visitor then sees a banner at the top of every page until
+// they close it. It comes back the next time GAME_VERSION changes.
+// Set UPDATE_NOTE to "" to hide the banner.
+export const GAME_VERSION = "1.1";
+export const UPDATE_NOTE = "A new version of Plantera is out! Download it to get the latest fixes.";
+
 export const YOUTUBE_VIDEO_ID = "";   // e.g. "abc123XYZ" from https://youtu.be/abc123XYZ
 
 /**
@@ -20,7 +29,8 @@ export function applyExternalLinks(root = document) {
   for (const [attr, url] of links) {
     root.querySelectorAll(`[${attr}]`).forEach((a) => {
       if (url && /\.apk($|\?)/i.test(url)) {
-        a.href = url;
+        // ?v= makes browsers fetch the new APK instead of a cached old one.
+        a.href = `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(GAME_VERSION)}`;
         a.setAttribute("download", "");   // download the APK file
       } else if (url) {
         a.href = url;

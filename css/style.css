@@ -166,6 +166,28 @@ small { font-size: 0.75em; }
   .nav-auth { margin: 0.5rem 0 0; justify-content: space-between; padding: 0 0.5rem; }
 }
 
+/* ---- Update banner ------------------------------------------------------------- */
+
+.update-banner {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 3rem 0.5rem 1rem;
+  position: relative;
+  background: var(--mustard);
+  color: var(--dark);
+  border-top: 3px solid var(--brown);
+  text-align: center;
+}
+.update-banner p { margin: 0; font-weight: 600; }
+.update-banner .btn { background: var(--cream-light); }
+.update-close {
+  position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; cursor: pointer;
+  font-size: 1.1rem; font-weight: 700; color: var(--dark);
+  width: 32px; height: 32px; border-radius: 50%;
+}
+.update-close:hover { background: rgba(65, 57, 53, 0.12); }
+
 /* ---- Footer -------------------------------------------------------------------- */
 
 .footer {

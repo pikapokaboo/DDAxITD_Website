@@ -3,7 +3,7 @@
 
 import { auth, signOut } from "./firebase.js";
 import { onSession } from "./session.js";
-import { esc, displayName, pic } from "./data.js";
+import { esc, displayName, pic, applyExternalLinks, GAME_VERSION, UPDATE_NOTE } from "./data.js";
 
 const LINKS = [
   { href: "index.html", label: "Home", page: "home" },
@@ -35,6 +35,26 @@ header.innerHTML = `
       <li class="nav-auth"></li>
     </ul>
   </nav>`;
+
+// "New update" banner, shown until the visitor closes it for this version.
+const DISMISS_KEY = "plantera-update-dismissed";
+let dismissed = null;
+try { dismissed = localStorage.getItem(DISMISS_KEY); } catch { /* storage blocked */ }
+if (UPDATE_NOTE && dismissed !== GAME_VERSION) {
+  const banner = document.createElement("div");
+  banner.className = "update-banner";
+  banner.setAttribute("role", "status");
+  banner.innerHTML = `
+    <p><strong>🎉 Update v${esc(GAME_VERSION)}</strong> ${esc(UPDATE_NOTE)}</p>
+    <a class="btn btn-small" data-download-link>Download</a>
+    <button class="update-close" type="button" aria-label="Close">✕</button>`;
+  applyExternalLinks(banner);
+  banner.querySelector(".update-close").addEventListener("click", () => {
+    try { localStorage.setItem(DISMISS_KEY, GAME_VERSION); } catch { /* storage blocked */ }
+    banner.remove();
+  });
+  header.append(banner);
+}
 
 const toggle = header.querySelector(".nav-toggle");
 const links = header.querySelector(".nav-links");
